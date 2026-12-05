@@ -4,14 +4,20 @@ import Sky from './Sky.astro';
 import Terminal from './Terminal.astro';
 import { profile, copy, projects, community, press, archive, LOCALES, homePath, UPDATED, type Locale } from '../data/profile';
 import { demos, demosCopy, demosPath } from '../data/demos';
+import { wrapped, wrappedCopy, wrappedPath } from '../data/wrapped';
+import { yearGrid, fmt } from '../lib/wrapped-charts.mjs';
 
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const t = copy[lang];
 const posts = (await getCollection('writing', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date);
+// One row per translated post on the home list: keep the page's language, else the first one.
+const seenKeys = new Set<string>();
+const homePosts = [...posts].sort((a, b) => Number(b.data.lang === lang) - Number(a.data.lang === lang)).sort((a, b) => +b.data.date - +a.data.date)
+  .filter((p) => !p.data.translationKey || (!seenKeys.has(p.data.translationKey) && !!seenKeys.add(p.data.translationKey)));
 const year = (d: Date) => d.getUTCFullYear();
 const demoCount = (v: string) => demos.filter((d) => d.visibility === v).length;
-const sections = ['about', 'projects', 'demos', 'pi', 'writing', 'community', 'now'] as const;
+const sections = ['about', 'projects', 'demos', 'pi', 'wrapped', 'writing', 'community', 'now'] as const;
 ---
 <a class="skip" href="#main">Skip to content</a>
 <Sky />
@@ -83,9 +89,20 @@ const sections = ['about', 'projects', 'demos', 'pi', 'writing', 'community', 'n
       </a>
     </section>
 
+    <section id="wrapped" aria-labelledby="h-wrapped">
+      <h2 id="h-wrapped">{wrappedCopy[lang].home.title} · 2024–2026</h2>
+      <a class="pibox wrapbox" href={wrappedPath(lang)}>
+        <span class="mono pre">❯ {fmt(wrapped.total.contributions, lang)} {wrappedCopy[lang].stats.contributions} · {lang === 'en' ? wrapped.total.growth : String(wrapped.total.growth).replace('.', ',')}× · {wrapped.years['2024'].languages[0].name} → {wrapped.years['2026'].languages[0].name}</span>
+        <span class="strip" set:html={`<svg viewBox="0 0 ${54 * 4 * 3} 28" role="img" aria-label="${wrappedCopy[lang].heatmap}">${(['2024', '2025', '2026'] as const).map((y, i) => yearGrid(wrapped.years[y], { cell: 3, gap: 1, x0: i * 216, y0: 0, label: false })).join('')}</svg>`} />
+        <span class="years mono">{(['2024', '2025', '2026'] as const).map((y) => <span><b>{y}</b> {fmt(wrapped.years[y].contributions, lang)}</span>)}</span>
+        <span>{wrappedCopy[lang].home.blurb}</span>
+        <span class="cta">{wrappedCopy[lang].home.cta} →</span>
+      </a>
+    </section>
+
     <section id="writing" aria-labelledby="h-writing">
       <h2 id="h-writing">{t.sections.writing}</h2>
-      {posts.slice(0, 5).map((p) => (
+      {homePosts.slice(0, 5).map((p) => (
         <p class="row"><a href={`/writing/${p.id}/`} lang={p.data.lang}>{p.data.title}</a><span>{year(p.data.date)} · {p.data.lang.toUpperCase()}</span></p>
       ))}
       <h3 class="minor">{t.sections.archive}</h3>
@@ -176,6 +193,9 @@ const sections = ['about', 'projects', 'demos', 'pi', 'writing', 'community', 'n
   .pibox:hover { border-color: var(--gold); color: var(--text); }
   .pibox .pre { color: var(--gold); font-size: 13px; }
   .pibox .cta { color: var(--cream); font-size: 14px; }
+  .wrapbox .strip :global(svg) { display: block; width: 100%; height: auto; }
+  .wrapbox .years { display: grid; grid-template-columns: repeat(3, 1fr); font-size: 12px; color: var(--muted); }
+  .wrapbox .years b { color: var(--gold); font-weight: 400; }
   .more { color: var(--cream); text-decoration: none; font-size: 14px; }
   .now { padding-left: 18px; } .now li { margin: 4px 0; }
   footer { margin-top: 96px; } footer a { color: var(--muted); }

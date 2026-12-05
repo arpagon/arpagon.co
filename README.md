@@ -21,6 +21,7 @@ npm run build    # astro build + scripts/check-dist.mjs
 - `src/data/writing-import.json`: public source URLs, source hashes, imported-page checksums, media provenance and unavailable-media inventory. Imported pages use local canonicals and link back to the original publication.
 - `public/`: static files, including `/.well-known/matrix/*` (Matrix delegation), `_headers` and `_redirects`.
 - `scripts/og.py`: regenerates `public/og.png`.
+- `src/data/git-history.json`: aggregated 2024–2026 activity for [`/wrapped`](https://arpagon.co/wrapped/) and the "three years in code" posts. Counts only, no private repo names. Regenerate with `python3 scripts/wrapped-collect.py` (GitHub GraphQL via `gh` plus local `git log`; raw output stays in ignored `runs/`), `python3 scripts/wrapped-build.py YYYY-MM-DD`, then `node scripts/wrapped-media.mjs` for the chart images and `public/wrapped-og.png` (needs ImageMagick).
 
 `scripts/check-dist.mjs` fails the build if required files are missing or private patterns appear in the output (extra patterns can be listed in a local, untracked `.banned-terms.local`). It also checks all 40 writing pages, their Markdown endpoints, source links, dates, series, translations, RSS/sitemap entries and local media checksums.
 
