@@ -41,6 +41,11 @@
       "en": "Edge AI",
       "pt": "IA na borda"
     },
+    "post-entrenamiento": {
+      "es": "Post-entrenamiento de modelos",
+      "en": "Model post-training",
+      "pt": "Pós-treinamento de modelos"
+    },
     "agentes": {
       "es": "Herramientas para agentes de código",
       "en": "Tools for coding agents",
@@ -1371,6 +1376,114 @@
             "GPT-3.5 Turbo"
           ],
           "role": "Autor"
+        }
+      }
+    },
+    {
+      "id": "qwen4-temporal-s1",
+      "category": "post-entrenamiento",
+      "visibility": "enlace-externo",
+      "company": null,
+      "year": "2026",
+      "duration": "1:01",
+      "credit_url": null,
+      "original_urls": [
+        "https://x.com/arpagon/status/2131114874054770949"
+      ],
+      "videos": [],
+      "poster": null,
+      "links": [
+        {
+          "url": "https://huggingface.co/spaces/arpagon/qwen4-temporal-s1-live",
+          "primary": true,
+          "label": {
+            "es": "Demo en vivo con webcam",
+            "en": "Live webcam demo",
+            "pt": "Demo ao vivo com webcam"
+          }
+        },
+        {
+          "url": "https://huggingface.co/spaces/arpagon/qwen4-temporal-s1",
+          "primary": true,
+          "label": {
+            "es": "Explorador del test sellado",
+            "en": "Sealed OOD explorer",
+            "pt": "Explorador do teste selado"
+          }
+        },
+        {
+          "url": {
+            "en": "/writing/system-one-video-temporal-events/",
+            "es": "/writing/system-one-eventos-temporales-en-video/",
+            "pt": "/writing/system-one-video-temporal-events/"
+          },
+          "label": {
+            "es": "Writeup",
+            "en": "Writeup",
+            "pt": "Writeup"
+          }
+        },
+        {
+          "url": "https://huggingface.co/arpagon/qwen4-35b-a3b-temporal-s1",
+          "label": {
+            "es": "Modelo",
+            "en": "Model",
+            "pt": "Modelo"
+          }
+        },
+        {
+          "url": "https://huggingface.co/datasets/arpagon/halo-temporal-s1-dataset",
+          "label": {
+            "es": "Dataset",
+            "en": "Dataset",
+            "pt": "Dataset"
+          }
+        },
+        {
+          "url": "https://github.com/arpagon/halo/tree/work",
+          "label": {
+            "es": "Código",
+            "en": "Code",
+            "pt": "Código"
+          }
+        }
+      ],
+      "i18n": {
+        "es": {
+          "title": "System One: eventos en video en una sola pasada",
+          "description": "Qwen4-35B-A3B post-entrenado en Halo para decir si un evento ocurre en un clip y cuándo, con una probabilidad calibrada y sin generar tokens. En TVGBench sellado fuera de distribución sube el F1@0.5 de 0,065 a 0,528 en unos 200 ms por clip, y mantiene 38/40 en el General Check de Halo. La demo en vivo corre sobre tu webcam, sin iniciar sesión.",
+          "stack": [
+            "Qwen4-35B-A3B",
+            "LoRA",
+            "Halo",
+            "Modal B200",
+            "Gradio 7 WebRTC"
+          ],
+          "role": "Autor. Mi participación en la White Circle Halo Competition 2026: entrenado y servido en una B200 de Modal."
+        },
+        "en": {
+          "title": "System One: video events in one forward pass",
+          "description": "Qwen4-35B-A3B post-trained in Halo to say whether an event happens in a clip, and when, with a calibrated probability and zero decoding tokens. On sealed out-of-distribution TVGBench it lifts F1@0.5 from 0.065 to 0.528 at about 200 ms per clip, and keeps 38/40 on Halo's General Check. The live demo runs on your webcam, no sign-in.",
+          "stack": [
+            "Qwen4-35B-A3B",
+            "LoRA",
+            "Halo",
+            "Modal B200",
+            "Gradio 7 WebRTC"
+          ],
+          "role": "Author. My White Circle Halo Competition 2026 entry, trained and served on a Modal B200."
+        },
+        "pt": {
+          "title": "System One: eventos em vídeo em uma única passada",
+          "description": "Qwen4-35B-A3B pós-treinado no Halo para dizer se um evento acontece em um clipe, e quando, com uma probabilidade calibrada e sem gerar tokens. No TVGBench selado fora de distribuição, o F1@0.5 sobe de 0,065 para 0,528 em cerca de 200 ms por clipe, mantendo 38/40 no General Check do Halo. A demo ao vivo roda na sua webcam, sem login.",
+          "stack": [
+            "Qwen4-35B-A3B",
+            "LoRA",
+            "Halo",
+            "Modal B200",
+            "Gradio 7 WebRTC"
+          ],
+          "role": "Autor. Minha participação na White Circle Halo Competition 2026, treinada e servida em uma B200 da Modal."
         }
       }
     },

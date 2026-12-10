@@ -8,6 +8,8 @@ const t = demosCopy[lang];
 const text = demo.i18n[lang];
 const meta = [demo.company ?? demo.year, demo.duration, demo.videos.length > 1 ? `${demo.videos.length} ${t.videos}` : null].filter(Boolean).join(' · ');
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
+const links = (demo.links ?? []).map((l) => ({ ...l, href: typeof l.url === 'string' ? l.url : l.url[lang], text: l.label[lang] }));
+const external = (href: string) => (href.startsWith('/') ? '' : ' ↗');
 ---
 <article class="dm-card" id={demo.id} data-category={categories[demo.category]?.[lang]}>
   <div class="dm-media">
@@ -25,6 +27,7 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
     {demo.visibility === 'enlace-externo' && (
       <div class="dm-ext">
         <span class="badge">{t.watch}</span>
+        {links.filter((l) => l.primary).map((l) => <a href={l.href}>{l.text}{external(l.href)}</a>)}
         {demo.original_urls.map((url) => <a href={url}>{t.watchOn}</a>)}
       </div>
     )}
@@ -42,9 +45,10 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
     <p>{text.description}</p>
     <p class="dm-role"><span>{t.role}</span>{text.role}</p>
     <ul class="dm-chips">{text.stack.map((tag) => <li>{tag}</li>)}</ul>
-    {(demo.credit_url || (demo.visibility === 'publico' && demo.original_urls.length > 0)) && (
+    {(demo.credit_url || links.some((l) => !l.primary) || (demo.visibility === 'publico' && demo.original_urls.length > 0)) && (
       <p class="dm-links mono">
         {demo.credit_url && <a href={demo.credit_url}>{text.credit} ↗</a>}
+        {links.filter((l) => !l.primary).map((l) => <a href={l.href}>{l.text}{external(l.href)}</a>)}
         {demo.visibility === 'publico' && demo.original_urls.map((url) => <a href={url}>{host(url)} ↗</a>)}
       </p>
     )}

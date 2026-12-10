@@ -1,0 +1,16 @@
+{
+  "title": "Sealed OOD TVGBench: event F1@0.5 against p50 latency, 1x NVIDIA B200",
+  "model": "Qwen/Qwen4-35B-A3B rev 849378c8db0d4537b7c6731738147378729d8920",
+  "checkpoint": "https://huggingface.co/arpagon/qwen4-35b-a3b-temporal-s1",
+  "sources": {
+    "judge_eval_3seed_report.json": "https://github.com/arpagon/halo/blob/work/competition/temporal_s1/judge_eval_3seed_report.json",
+    "arm4_qwen4_halo_report.json": "https://github.com/arpagon/halo/blob/work/competition/temporal_s1/arm4_qwen4_halo_report.json",
+    "arm3_qwen4_report.json": "https://github.com/arpagon/halo/blob/work/competition/temporal_s1/arm3_qwen4_report.json"
+  },
+  "points": [
+    { "label": "System One, token-free Hub reload", "set": "matched-60", "f1_at_0.5": 0.5283, "latency_p50_ms": 218.43, "source": "judge_eval_3seed_report.json: system1_matched_to_base" },
+    { "label": "Base Qwen4-35B-A3B, no thinking", "set": "matched-60", "f1_at_0.5": 0.0645, "latency_p50_ms": 364.41, "source": "judge_eval_3seed_report.json: base_generative" },
+    { "label": "System One", "set": "matched-18", "f1_at_0.5": 0.5, "latency_p50_ms": 175.55, "source": "arm4_qwen4_halo_report.json: tvgbench_matched_18_arm4" },
+    { "label": "Base Qwen4-35B-A3B, thinking (max_new_tokens=768)", "set": "matched-18", "f1_at_0.5": 0.0, "latency_p50_ms": 37144.17, "raw_valid_rate": 0.0, "source": "arm3_qwen4_report.json: comparison_18_matched.arm1b_base_thinking" }
+  ]
+}

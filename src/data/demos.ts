@@ -17,6 +17,8 @@ export type Demo = {
   original_urls: string[];
   videos: { src: string; width: number; height: number }[];
   poster: string | null;
+  // Extra links (live demos, writeup, model, code). Primary ones show in the media box.
+  links?: { url: string | Record<Locale, string>; primary?: boolean; label: Record<Locale, string> }[];
   i18n: Record<'es' | 'en' | 'pt', DemoText>;
 };
 
@@ -26,7 +28,7 @@ export const categories = data.categories as Record<string, Record<Locale, strin
 // Emilia product demos first, then open source and experiments.
 export const GROUPS: { id: 'emilia' | 'open'; categories: string[] }[] = [
   { id: 'emilia', categories: ['video-pos', 'vision-multimodal', 'voz-audio', 'operaciones', 'configuracion'] },
-  { id: 'open', categories: ['agentes', 'voz-conversacional', 'ia-generativa', 'edge-ai'] },
+  { id: 'open', categories: ['post-entrenamiento', 'agentes', 'voz-conversacional', 'ia-generativa', 'edge-ai'] },
 ];
 
 export const demosPath = (l: Locale, page: '' | 'acceso/' | 'privado/' = '') => `${l === 'en' ? '' : `/${l}`}/demos/${page}`;
@@ -53,7 +55,7 @@ export const demosCopy: Record<Locale, {
     stats: (all, open, priv) => `${all} demos · ${open} public videos · ${priv} private`,
     groups: {
       emilia: { title: 'Emilia AI · vision and voice at the point of sale', blurb: 'Products I designed at Emilia AI, from proof of concept to production. The videos show real customer deployments, so they are private.' },
-      open: { title: 'Open source and experiments', blurb: 'Coding-agent tools, conversational voice AI and generative AI experiments, most of them first shared on X.' },
+      open: { title: 'Open source and experiments', blurb: 'Model post-training with live demos, coding-agent tools, conversational voice AI and generative AI experiments, most of them first shared on X.' },
     },
     role: 'Role', watch: 'Watch', watchOn: 'Watch on X ↗', credit: 'Credit', video: 'video', videos: 'videos',
     privateBadge: 'Private video', privateBox: 'Real customer deployment. Shared personally on request.',
@@ -83,7 +85,7 @@ export const demosCopy: Record<Locale, {
     stats: (all, open, priv) => `${all} demos · ${open} videos públicos · ${priv} privados`,
     groups: {
       emilia: { title: 'Emilia AI · visión y voz en el punto de venta', blurb: 'Productos que diseñé en Emilia AI, de la prueba de concepto a producción. Los videos muestran despliegues reales en clientes, por eso son privados.' },
-      open: { title: 'Open source y experimentos', blurb: 'Herramientas para agentes de código, IA conversacional de voz y experimentos de IA generativa, la mayoría compartidos primero en X.' },
+      open: { title: 'Open source y experimentos', blurb: 'Post-entrenamiento de modelos con demos en vivo, herramientas para agentes de código, IA conversacional de voz y experimentos de IA generativa, la mayoría compartidos primero en X.' },
     },
     role: 'Rol', watch: 'Ver', watchOn: 'Ver en X ↗', credit: 'Crédito', video: 'video', videos: 'videos',
     privateBadge: 'Video privado', privateBox: 'Despliegue real en un cliente. Se comparte de forma personal, a pedido.',
@@ -113,7 +115,7 @@ export const demosCopy: Record<Locale, {
     stats: (all, open, priv) => `${all} demos · ${open} vídeos públicos · ${priv} privados`,
     groups: {
       emilia: { title: 'Emilia AI · visão e voz no ponto de venda', blurb: 'Produtos que projetei na Emilia AI, da prova de conceito à produção. Os vídeos mostram implantações reais em clientes, por isso são privados.' },
-      open: { title: 'Open source e experimentos', blurb: 'Ferramentas para agentes de código, IA conversacional de voz e experimentos de IA generativa, a maioria compartilhada primeiro no X.' },
+      open: { title: 'Open source e experimentos', blurb: 'Pós-treinamento de modelos com demos ao vivo, ferramentas para agentes de código, IA conversacional de voz e experimentos de IA generativa, a maioria compartilhada primeiro no X.' },
     },
     role: 'Papel', watch: 'Assistir', watchOn: 'Assistir no X ↗', credit: 'Crédito', video: 'vídeo', videos: 'vídeos',
     privateBadge: 'Vídeo privado', privateBox: 'Implantação real em um cliente. Compartilhado de forma pessoal, sob pedido.',
