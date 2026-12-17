@@ -6,7 +6,7 @@ export const LOCALES = ['en', 'es', 'pt'] as const;
 export type Locale = (typeof LOCALES)[number];
 export type L10n = Record<Locale, string>;
 
-export const UPDATED = '2026-10-14';
+export const UPDATED = '2026-12-17';
 
 export const profile = {
   name: 'Sebastián Rojo',
@@ -46,12 +46,12 @@ export const copy: Record<Locale, {
 }> = {
   en: {
     htmlLang: 'en',
-    role: 'Co-founder & CTO at Emilia AI',
+    role: 'Real-time AI for the physical world · prev. Co-founder & CTO at Emilia AI',
     tagline: 'I build AI copilots for the physical world, and open-source tools for the agents that build them.',
-    description: 'Sebastián Rojo builds AI copilots for the physical world: real-time video, computer vision and edge AI. Co-founder & CTO at Emilia AI.',
+    description: 'Sebastián Rojo builds AI copilots for the physical world: real-time video, computer vision and edge AI. Co-founder and former CTO of Emilia AI.',
     about: [
-      "For 15+ years I've built open-source real-time systems. In 2024 I co-founded Emilia AI, where the cameras, point-of-sale data and real-time signals restaurants already have turn into timely action for frontline teams, with humans in the loop.",
-      "I wrote the first commit and most of the platform: real-time video ingestion and recording, computer vision and vision-language model pipelines, secure edge connectivity to cameras behind NAT, and the cloud platform on Kubernetes and AWS. In 2026 Emilia raised a US$1.5M pre-seed round led by Prosus Ventures, and we're now a team of 10.",
+      "For 15+ years I've built open-source real-time systems. In 2024 I co-founded Emilia AI, and I was its CTO until November 2026. At Emilia, the cameras, point-of-sale data and real-time signals restaurants already have turn into timely action for frontline teams, with humans in the loop.",
+      "I wrote the first commit and most of the platform: real-time video ingestion and recording, computer vision and vision-language model pipelines, secure edge connectivity to cameras behind NAT, and the cloud platform on Kubernetes and AWS. In 2026 Emilia raised a US$1.5M pre-seed round led by Prosus Ventures; when I stepped back from the team in November 2026 we were 10 people. I remain a co-founder.",
       "Before that I was open-source maintainer at Vocode (YC W23), founded WunderComm and ArtisanLabs, was CTO at RisePal, and spent 13 years as CTO of Sapian building open-source real-time communications. I organize the Supabase meetups in Medellín, and I've been part of the city's Linux and free-software community since the Asterisk days.",
     ],
     proof: ['15+ years in open source', 'ex-maintainer at Vocode (YC W23)', '13 years CTO at Sapian', 'Medellín, Colombia'],
@@ -64,7 +64,7 @@ export const copy: Record<Locale, {
     exitTerminal: '[esc] exit terminal',
     email: 'Email',
     now: [
-      'Building Emilia AI: copilots for restaurant frontline teams.',
+      'Building real-time video AI: System One, a video-event model that answers in one forward pass.',
       'Maintaining pi-animations, pi-rewind and bzz.',
       'Rebuilding this site and bringing back 15 years of writing (Asterisk, data analysis, ArtisanLabs).',
     ],
@@ -72,12 +72,12 @@ export const copy: Record<Locale, {
   },
   es: {
     htmlLang: 'es',
-    role: 'Cofundador y CTO de Emilia AI',
+    role: 'IA en tiempo real para el mundo físico · antes cofundador y CTO de Emilia AI',
     tagline: 'Construyo copilotos de IA para el mundo físico, y herramientas open source para los agentes que los construyen.',
-    description: 'Sebastián Rojo construye copilotos de IA para el mundo físico: video en tiempo real, visión por computadora e IA en el borde. Cofundador y CTO de Emilia AI.',
+    description: 'Sebastián Rojo construye copilotos de IA para el mundo físico: video en tiempo real, visión por computadora e IA en el borde. Cofundador y ex-CTO de Emilia AI.',
     about: [
-      'Llevo más de 15 años construyendo sistemas open source en tiempo real. En 2024 cofundé Emilia AI, donde las cámaras, los datos del POS y las señales en tiempo real que ya tienen los restaurantes se convierten en acciones oportunas para los equipos de primera línea, con humanos en el ciclo.',
-      'Escribí el primer commit y la mayor parte de la plataforma: ingesta y grabación de video en tiempo real, pipelines de visión por computadora y modelos visión-lenguaje, conectividad segura en el borde hacia cámaras detrás de NAT, y la plataforma cloud en Kubernetes y AWS. En 2026 Emilia levantó una ronda pre-seed de US$1.5M liderada por Prosus Ventures, y hoy somos un equipo de 10.',
+      'Llevo más de 15 años construyendo sistemas open source en tiempo real. En 2024 cofundé Emilia AI, donde fui CTO hasta noviembre de 2026. En Emilia, las cámaras, los datos del POS y las señales en tiempo real que ya tienen los restaurantes se convierten en acciones oportunas para los equipos de primera línea, con humanos en el ciclo.',
+      'Escribí el primer commit y la mayor parte de la plataforma: ingesta y grabación de video en tiempo real, pipelines de visión por computadora y modelos visión-lenguaje, conectividad segura en el borde hacia cámaras detrás de NAT, y la plataforma cloud en Kubernetes y AWS. En 2026 Emilia levantó una ronda pre-seed de US$1.5M liderada por Prosus Ventures; cuando salí del equipo en noviembre de 2026 éramos 10. Sigo siendo cofundador.',
       'Antes fui maintainer open source en Vocode (YC W23), fundé WunderComm y ArtisanLabs, fui CTO de RisePal y pasé 13 años como CTO de Sapian construyendo comunicaciones en tiempo real open source. Organizo los meetups de Supabase en Medellín, y hago parte de la comunidad Linux y de software libre de la ciudad desde los tiempos de Asterisk.',
     ],
     proof: ['15+ años en open source', 'ex-maintainer en Vocode (YC W23)', '13 años CTO de Sapian', 'Medellín, Colombia'],
@@ -90,7 +90,7 @@ export const copy: Record<Locale, {
     exitTerminal: '[esc] salir de la terminal',
     email: 'Correo',
     now: [
-      'Construyendo Emilia AI: copilotos para equipos de primera línea en restaurantes.',
+      'Construyendo IA de video en tiempo real: System One, un modelo de eventos en video que responde en una sola pasada.',
       'Manteniendo pi-animations, pi-rewind y bzz.',
       'Reconstruyendo este sitio y recuperando 15 años de escritos (Asterisk, análisis de datos, ArtisanLabs).',
     ],
@@ -98,12 +98,12 @@ export const copy: Record<Locale, {
   },
   pt: {
     htmlLang: 'pt-BR',
-    role: 'Cofundador e CTO da Emilia AI',
+    role: 'IA em tempo real para o mundo físico · antes cofundador e CTO da Emilia AI',
     tagline: 'Construo copilotos de IA para o mundo físico, e ferramentas open source para os agentes que os constroem.',
-    description: 'Sebastián Rojo constrói copilotos de IA para o mundo físico: vídeo em tempo real, visão computacional e IA na borda. Cofundador e CTO da Emilia AI.',
+    description: 'Sebastián Rojo constrói copilotos de IA para o mundo físico: vídeo em tempo real, visão computacional e IA na borda. Cofundador e ex-CTO da Emilia AI.',
     about: [
-      'Há mais de 15 anos construo sistemas open source em tempo real. Em 2024 cofundei a Emilia AI, onde as câmeras, os dados do PDV e os sinais em tempo real que os restaurantes já têm se transformam em ações oportunas para as equipes da linha de frente, com humanos no circuito.',
-      'Escrevi o primeiro commit e a maior parte da plataforma: ingestão e gravação de vídeo em tempo real, pipelines de visão computacional e modelos de visão-linguagem, conectividade segura na borda com câmeras atrás de NAT, e a plataforma em nuvem com Kubernetes e AWS. Em 2026 a Emilia captou uma rodada pre-seed de US$1,5M liderada pela Prosus Ventures, e hoje somos um time de 10 pessoas.',
+      'Há mais de 15 anos construo sistemas open source em tempo real. Em 2024 cofundei a Emilia AI, onde fui CTO até novembro de 2026. Na Emilia, as câmeras, os dados do PDV e os sinais em tempo real que os restaurantes já têm se transformam em ações oportunas para as equipes da linha de frente, com humanos no circuito.',
+      'Escrevi o primeiro commit e a maior parte da plataforma: ingestão e gravação de vídeo em tempo real, pipelines de visão computacional e modelos de visão-linguagem, conectividade segura na borda com câmeras atrás de NAT, e a plataforma em nuvem com Kubernetes e AWS. Em 2026 a Emilia captou uma rodada pre-seed de US$1,5M liderada pela Prosus Ventures; quando saí do time em novembro de 2026 éramos 10 pessoas. Continuo cofundador.',
       'Antes fui maintainer open source na Vocode (YC W23), fundei a WunderComm e a ArtisanLabs, fui CTO da RisePal e passei 13 anos como CTO da Sapian construindo comunicações em tempo real open source. Organizo os meetups de Supabase em Medellín e faço parte da comunidade Linux e de software livre da cidade desde a época do Asterisk.',
     ],
     proof: ['15+ anos em open source', 'ex-maintainer na Vocode (YC W23)', '13 anos CTO da Sapian', 'Medellín, Colômbia'],
@@ -116,7 +116,7 @@ export const copy: Record<Locale, {
     exitTerminal: '[esc] sair do terminal',
     email: 'E-mail',
     now: [
-      'Construindo a Emilia AI: copilotos para equipes da linha de frente em restaurantes.',
+      'Construindo IA de vídeo em tempo real: System One, um modelo de eventos em vídeo que responde em uma única passada.',
       'Mantendo o pi-animations, o pi-rewind e o bzz.',
       'Reconstruindo este site e recuperando 15 anos de textos (Asterisk, análise de dados, ArtisanLabs).',
     ],
@@ -138,7 +138,7 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    name: 'Emilia AI', status: 'active', period: '2024 →', url: 'https://emiliavision.com',
+    name: 'Emilia AI', status: 'past', period: '2024–2026', url: 'https://emiliavision.com',
     role: { en: 'Co-founder & CTO', es: 'Cofundador y CTO', pt: 'Cofundador e CTO' },
     desc: {
       en: 'AI copilots for restaurant frontline teams: cameras, POS data and humans in the loop. Real-time video, computer vision, VLMs and edge connectivity.',
@@ -245,7 +245,7 @@ export const homePath = (l: Locale) => (l === 'en' ? '/' : `/${l}/`);
 
 // Work history for /resume.json (JSON Resume v1). Public facts only.
 export const work = [
-  { name: 'Emilia AI', position: 'Co-founder & CTO', url: 'https://emiliavision.com', startDate: '2024-06',
+  { name: 'Emilia AI', position: 'Co-founder & CTO', url: 'https://emiliavision.com', startDate: '2024-06', endDate: '2026-11',
     summary: 'AI copilots for the physical world: real-time video, computer vision, VLMs, edge connectivity and cloud platform for restaurant frontline teams.',
     highlights: ['Wrote the first commit and most of the platform', 'Led the migration from GCP/GKE to AWS', 'US$1.5M pre-seed led by Prosus Ventures (2026)', 'Grew the team to 10'] },
   { name: 'Vocode (YC W23)', position: 'Open Source Maintainer', url: 'https://github.com/vocodedev/vocode-core', startDate: '2023-12', endDate: '2024-09',
