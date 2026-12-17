@@ -190,6 +190,16 @@ export const projects: Project[] = [
     tags: ['VLM', 'post-training', 'LoRA', 'video', 'Hugging Face'],
   },
   {
+    name: 'Motion-o reproduction', status: 'active', period: '2026', url: 'https://huggingface.co/spaces/arpagon/motion-o-2603-18856-explainer',
+    role: { en: 'Author · NeurIPS 2026 × Gradio hackathon entry', es: 'Autor · participación en el hackatón NeurIPS 2026 × Gradio', pt: 'Autor · participação no hackathon NeurIPS 2026 × Gradio' },
+    desc: {
+      en: 'Reproduced Motion-o (arXiv:2603.18856), which teaches video VLMs how objects move, not just where they are: 12k evals on 6× H100/H200 on Modal in 20 minutes, plus GRPO runs on H200. Shipped an interactive explainer, a 3-arm Gradio 6 gr.Workflow app, and a full repro Space with scripts, logs and 12k open traces.',
+      es: 'Reproduje Motion-o (arXiv:2603.18856), que enseña a los VLMs de video cómo se mueven los objetos y no solo dónde están: 12k evaluaciones en 6× H100/H200 en Modal en 20 minutos, más corridas GRPO en H200. Publiqué un explainer interactivo, una app de 3 brazos con gr.Workflow de Gradio 6 y un Space de reproducción con scripts, logs y 12k traces abiertos.',
+      pt: 'Reproduzi o Motion-o (arXiv:2603.18856), que ensina VLMs de vídeo como os objetos se movem e não só onde estão: 12k avaliações em 6× H100/H200 na Modal em 20 minutos, além de rodadas GRPO em H200. Publiquei um explainer interativo, um app de 3 braços com gr.Workflow do Gradio 6 e um Space de reprodução com scripts, logs e 12k traces abertos.',
+    },
+    tags: ['VLM', 'reproduction', 'GRPO', 'Modal', 'Gradio', 'Hugging Face'],
+  },
+  {
     name: 'Vocode (YC W23)', status: 'past', period: '2023–2024', url: 'https://github.com/vocodedev/vocode-core',
     role: { en: 'Open-source maintainer', es: 'Maintainer open source', pt: 'Maintainer open source' },
     desc: {
