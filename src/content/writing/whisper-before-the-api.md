@@ -1,5 +1,5 @@
 ---
-title: "The 161 days before the Whisper API"
+title: "Why Whisper Holds a Special Place in My Heart"
 date: 2026-12-20
 lang: en
 ogImage: /media/writing/whisper-before-the-api/whisper.png
