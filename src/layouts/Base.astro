@@ -58,7 +58,7 @@ const jsonLd = {
     <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL(ogImage, Astro.site)} />
-    <meta property="og:image:alt" content={`${profile.name} — ${t.role}`} />
+    <meta property="og:image:alt" content={published && title && ogImage !== '/og.png' ? fullTitle : `${profile.name} — ${t.role}`} />
     <meta property="og:locale" content={ogLocale} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content={profile.handle} />

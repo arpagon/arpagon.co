@@ -1,0 +1,58 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+type Props = NonNullable<CollectionEntry<'writing'>['data']['timeline']>;
+const { image, events } = Astro.props;
+const month = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'UTC' });
+const fullDate = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' });
+---
+<div class="timeline">
+  <div class="guide"><span>Timeline</span> Select a date to explore</div>
+  <div class="track" role="group" aria-label="Article timeline" style={`--count: ${events.length}`}>
+    <img class="signal" src={image} width="2000" height="600" alt="" />
+    {events.map(({ date, title, detail, url }, i) => (
+      <>
+        <label style={`grid-column: ${i + 1}`} title={title}>
+          <input type="radio" name="milestone" checked={i === 0}
+            aria-label={`${fullDate.format(date)}: ${title}`} aria-describedby={`event-${i}`} />
+          <span class="marker"></span>
+          <span class="date">{month.format(date)} <b>{date.getUTCDate()}</b></span>
+        </label>
+        <div class="entry" id={`event-${i}`}>
+          <div class="byline">
+            <time datetime={date.toISOString().slice(0, 10)}>{fullDate.format(date)}</time>
+            <a href={url} aria-label={`Source: ${title}`}>Source ↗</a>
+          </div>
+          <strong>{title}</strong>
+          {detail}
+        </div>
+      </>
+    ))}
+  </div>
+</div>
+<style>
+  .timeline { margin: 0 0 32px; background: #000; border: 1px solid #29292c; border-radius: 12px; overflow: hidden; }
+  .guide, .byline { display: flex; justify-content: space-between; gap: 8px; font: 12px/1.5 var(--mono); color: #abaeb5; }
+  .guide { padding: 16px 18px 0; flex-wrap: wrap; }
+  .guide span { text-transform: uppercase; letter-spacing: .12em; color: #eee; }
+  .track { display: grid; grid-template-columns: repeat(var(--count), minmax(0, 1fr)); }
+  .timeline .signal { grid-area: 1 / 1 / 2 / -1; width: 100%; min-height: 110px; height: auto; margin-bottom: 56px; }
+  label { grid-row: 1; position: relative; cursor: pointer; color: #babac0; }
+  input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  label:has(:focus-visible) { outline: 2px solid var(--gold); outline-offset: -3px; border-radius: 5px; }
+  .marker { position: absolute; top: calc(50% - 28px); left: 50%; transform: translate(-50%, -50%); width: 11px; height: 11px; background: #050506; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 3px #0009; }
+  .date { position: absolute; inset: auto 0 12px; text-align: center; font: 12px/1.3 var(--mono); text-transform: uppercase; }
+  b { display: block; color: #fff; font-size: 16px; }
+  label:hover, label:has(:checked), label:has(:checked) b { color: #f5c668; }
+  input:checked + .marker { width: 15px; height: 15px; background: #f5c668; border-color: #000; box-shadow: 0 0 0 2px #f5c668, 0 0 20px 5px #e8a93699; }
+  label:has(:checked) { background: linear-gradient(transparent, #f9c95919); box-shadow: inset 0 -2px #f5c668; }
+  .entry { grid-area: 2 / 1 / 3 / -1; visibility: hidden; background: #111113; border-top: 1px solid #28282a; padding: 16px 18px 20px; font-size: 15px; line-height: 1.55; }
+  label:has(:checked) + .entry { visibility: visible; }
+  time { color: #f5c668; }
+  strong { display: block; font: 500 21px/1.3 var(--sans); color: white; margin: 9px 0 4px; }
+  @media (max-width: 420px) {
+    .date, .guide { font-size: 11px; }
+    .guide { padding: 12px 12px 0; }
+    .entry { padding: 14px; }
+  }
+</style>

@@ -4,7 +4,7 @@ import { profile, type Locale } from '../data/profile';
 type Link = { title: string; url: string };
 interface Props {
   title: string; description?: string; lang: Locale; date?: Date; markdown?: string;
-  originalUrl?: string; series?: Link; cover?: string;
+  originalUrl?: string; series?: Link; cover?: string; ogImage?: string;
   translations?: { lang: Locale; href: string }[];
   previous?: Link; next?: Link;
 }
@@ -16,7 +16,7 @@ const labels = {
 }[lang];
 const languageNames = { en: 'English', es: 'Español', pt: 'Português' };
 ---
-<Base lang={lang} title={title} description={description} type="article" markdown={markdown} translations={translations} published={date} originalUrl={originalUrl}>
+<Base lang={lang} title={title} description={description} type="article" markdown={markdown} translations={translations} published={date} ogImage={Astro.props.ogImage} originalUrl={originalUrl}>
   <div class="post">
     <p class="crumbs mono"><a href="/">arpagon.co</a> / <a href="/writing/">writing</a></p>
     <article>
@@ -68,4 +68,18 @@ const languageNames = { en: 'English', es: 'Español', pt: 'Português' };
   .prose pre { background: #111114 !important; border: 1px solid #222; padding: 16px; border-radius: 8px; overflow: auto; }
   .prose pre code { background: none; padding: 0; }
   .prose blockquote { border-left: 2px solid var(--gold); margin: 0; padding-left: 16px; color: var(--text); }
+  .prose .x-post, .prose .x-post blockquote {
+    margin: 24px 0; padding: 16px 20px; border: 1px solid #343438; border-radius: 14px;
+    background: #101012; color: #e1e1e5; font: 16px/1.5 var(--sans);
+  }
+  .prose .x-post header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 8px; font-size: 14px; color: #a6a6af; }
+  .prose .x-post strong { font-size: 16px; color: white; }
+  .prose .x-post time { margin-left: auto; font: 12px var(--mono); }
+  .prose .x-post p { margin: 10px 0; }
+  .prose .x-post a { font-size: 14px; text-underline-offset: 3px; }
+  .prose .x-post blockquote { margin: 14px 0; background: var(--bg); }
+  @media (max-width: 500px) {
+    .prose .x-post, .prose .x-post blockquote { padding: 14px; }
+    .prose .x-post time { width: 100%; }
+  }
 </style>

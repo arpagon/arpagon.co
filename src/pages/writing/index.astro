@@ -3,12 +3,14 @@ import { getCollection } from 'astro:content';
 import Post from '../../layouts/Post.astro';
 import { archive } from '../../data/profile';
 const posts = (await getCollection('writing', (p) => !p.data.draft)).sort((a, b) => +b.data.date - +a.data.date || a.id.localeCompare(b.id));
+const notes = posts.filter((p) => !p.data.series);
+const years = notes.map((p) => p.data.date.getUTCFullYear());
 const groups = [
-  { id: 'notes', title: 'Notes', period: '2022', posts: posts.filter((p) => !p.data.series), originalUrl: undefined },
+  { id: 'notes', title: 'Notes', period: [...new Set([years.at(-1), years[0]])].join('–'), posts: notes, originalUrl: undefined },
   ...archive.map((a) => ({ ...a, posts: posts.filter((p) => p.data.series === a.id) })),
 ];
 ---
-<Post title="Writing" lang="en" description="Forty pages of notes and essays by Sebastián Rojo, from Asterisk in 2008 to data analysis, Kubernetes and voice AI.">
+<Post title="Writing" lang="en" description="Notes and essays by Sebastián Rojo, from Asterisk in 2008 to data analysis, Kubernetes and voice AI.">
   <p>{posts.length} pages, in their original languages. These include the recovered Blogger, Tumblr and ArtisanLabs archives. Original dates and source links are preserved; historical tutorials may no longer work with current software.</p>
   <nav class="series-nav" aria-label="Writing series">
     {groups.map((g) => <a href={`#${g.id}`}>{g.title} <span>{g.posts.length}</span></a>)}

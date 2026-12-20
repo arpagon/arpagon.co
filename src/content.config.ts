@@ -12,6 +12,16 @@ const writing = defineCollection({
     series: z.enum(['artisanlabs', 'data-analysis', 'medellin-asterisk']).optional(),
     translationKey: z.string().optional(),
     cover: z.string().startsWith('/media/writing/').optional(),
+    ogImage: z.string().startsWith('/media/writing/').optional(),
+    timeline: z.object({
+      image: z.string().startsWith('/media/writing/'),
+      events: z.array(z.object({
+        date: z.coerce.date(),
+        title: z.string(),
+        detail: z.string(),
+        url: z.string().url(),
+      })).min(2),
+    }).optional(),
     originalUrl: z.string().url().optional(),
     originalPath: z.string().optional(),
     draft: z.boolean().default(false),
