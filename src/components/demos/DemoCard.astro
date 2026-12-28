@@ -11,7 +11,8 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 const links = (demo.links ?? []).map((l) => ({ ...l, href: typeof l.url === 'string' ? l.url : l.url[lang], text: l.label[lang] }));
 const external = (href: string) => (href.startsWith('/') ? '' : ' ↗');
 ---
-<article class="dm-card" id={demo.id} data-category={categories[demo.category]?.[lang]}>
+<article class="dm-card" id={demo.id} data-category={categories[demo.category]?.[lang]}
+  data-edited-card={demo.visibility === 'privado' ? demo.id : undefined} data-demo-company={demo.company ?? demo.year ?? ''}>
   <div class="dm-media">
     {demo.visibility === 'publico' && demo.videos.map((video, index) => (
       <video controls playsinline preload="none" poster={index === 0 ? demo.poster ?? undefined : undefined} hidden={index > 0}
@@ -40,7 +41,7 @@ const external = (href: string) => (href.startsWith('/') ? '' : ' ↗');
     )}
   </div>
   <div class="dm-body">
-    <p class="dm-meta mono">{meta}</p>
+    <p class="dm-meta mono" data-demo-meta>{meta}</p>
     <h4>{text.title}</h4>
     <p>{text.description}</p>
     <p class="dm-role"><span>{t.role}</span>{text.role}</p>
