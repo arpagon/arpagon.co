@@ -1,0 +1,210 @@
+.prose .ca {
+  --tint: #c8abff;
+  --hair: #333339;
+  --soft: #b7b7c0;
+  font: 14px/1.45 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.ca:is([data-view='languages'], [data-view='years']) {
+  --tint: #71e8b6;
+}
+.prose .ca table {
+  display: table;
+  width: 100%;
+  margin: 12px 0;
+  font-size: 14px;
+}
+.prose .ca [hidden] {
+  display: none;
+}
+.prose .ca :is(th, td) {
+  border: 0;
+  border-bottom: 1px solid var(--hair);
+  padding: 10px 6px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.prose .ca :is(th, td):first-child {
+  padding-left: 0;
+  text-align: left;
+}
+.prose .ca :is(th, td):last-child {
+  padding-right: 0;
+}
+.prose .ca th {
+  font-size: 13px;
+  color: var(--soft);
+  font-weight: 500;
+}
+.prose .ca th[aria-sort='descending'] {
+  color: var(--tint);
+}
+.prose .ca td {
+  color: var(--fg);
+}
+.prose .ca[data-view='months'] :is(th, td):nth-child(3) {
+  text-align: left;
+}
+.ca .ca-mark {
+  position: relative;
+  width: 45%;
+}
+.ca[data-view='months'] .ca-mark {
+  width: 25%;
+}
+.ca .ca-mark::after {
+  content: '';
+  display: block;
+  height: 4px;
+  width: var(--value);
+  background: var(--tint);
+  margin: 5px 0 1px;
+}
+.ca button {
+  font: inherit;
+  color: inherit;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+.ca .ca-switch {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.ca .ca-switch button {
+  padding: 8px 12px;
+  border: 1px solid #56565b;
+  border-radius: 5px;
+}
+.ca .ca-switch [aria-pressed='true'] {
+  border-color: var(--tint);
+  color: var(--tint);
+  box-shadow: inset 0 -2px var(--tint);
+}
+.ca .ca-filter {
+  cursor: pointer;
+  color: var(--soft);
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.ca input {
+  accent-color: var(--tint);
+}
+.ca .ca-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 8px;
+  align-items: baseline;
+  border-top: 1px solid var(--hair);
+  padding: 12px 0;
+  color: var(--soft);
+}
+.ca .ca-head strong {
+  color: var(--tint);
+}
+.ca .ca-head:first-child strong {
+  font-size: 21px;
+  color: var(--fg);
+  text-transform: capitalize;
+}
+.ca .ca-plot {
+  --row: 78px;
+  display: grid;
+  grid-template-columns: 26% 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.ca .ca-labels > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.ca .ca-labels strong {
+  font-size: 21px;
+  margin-top: 4px;
+}
+.ca .ca-bars {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+.ca .ca-bars button {
+  display: grid;
+  min-width: 0;
+  grid-template-rows: repeat(3, var(--row)) 32px;
+}
+.ca .ca-bars button[aria-pressed='true'] {
+  background: #ffffff0f;
+  box-shadow: inset 0 -2px var(--cream);
+}
+.ca .ca-slot {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  padding-top: 9px;
+  border-bottom: 1px solid var(--hair);
+}
+.ca :is(.ca-slot, .ca-labels > div) {
+  height: var(--row);
+  color: #73e7b1;
+}
+.ca :is(.ca-slot, .ca-labels > div):nth-child(2) {
+  color: #79cfff;
+}
+.ca :is(.ca-slot, .ca-labels > div):nth-child(3) {
+  color: #c8abff;
+}
+.ca .ca-slot i {
+  width: 68%;
+  background: currentColor;
+  opacity: 0.58;
+}
+.ca .ca-bars [aria-pressed='true'] i {
+  opacity: 1;
+}
+.ca .ca-month {
+  align-self: center;
+  font: 12px var(--mono);
+}
+.ca summary {
+  color: var(--cream);
+  cursor: pointer;
+}
+@media (max-width: 570px) {
+  .ca .ca-plot {
+    --row: 88px;
+    grid-template-columns: 31% 1fr;
+    gap: 3px;
+  }
+  .ca .ca-labels > div,
+  .ca .ca-head,
+  .ca .ca-filter {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+  .ca .ca-labels strong {
+    font-size: 17px;
+  }
+  .ca .ca-month {
+    writing-mode: vertical-rl;
+    justify-self: center;
+    font-size: 11px;
+  }
+  .prose .ca :is(td, th) {
+    padding: 9px 3px;
+    font-size: 12px;
+  }
+  .ca .ca-switch button {
+    padding: 8px;
+    font-size: 13px;
+  }
+  .ca[data-view='months'] .ca-mark {
+    width: 21%;
+  }
+}

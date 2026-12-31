@@ -3,6 +3,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { privacyPatterns } from './privacy-patterns.mjs';
 import { checkWriting } from './check-writing.mjs';
+import { checkWrapped } from './check-wrapped.mjs';
 
 const DIST = 'dist';
 const required = [
@@ -35,4 +36,5 @@ for (const page of ['demos/acceso/index.html', 'demos/privado/index.html']) {
 }
 if (failed) process.exit(1);
 checkWriting(DIST);
+checkWrapped(DIST);
 console.log('check-dist: ok');
