@@ -62,6 +62,8 @@ Python fue el lenguaje principal en el **61,6 %** de los commits clasificables d
 
 Cada commit clasificable cuenta una vez. Se le asigna el lenguaje con más líneas añadidas y eliminadas en conjunto. Los empates van a «Otros». Se pudo asignar una categoría a unos 2.350 de los 4.100 commits de experimentos y a unos 2.000 de los 3.700 de `main`.
 
+Las 52 semanas van de jueves a miércoles. En `main`, Rust encabezó tres semanas consecutivas de noviembre: **57,3 %** del 5 al 11, **63,8 %** del 12 al 18 y **75,8 %** del 19 al 25.
+
 <figure class="ca" data-view="languages">
 
 #### Año
@@ -111,7 +113,7 @@ Cada commit clasificable cuenta una vez. Se le asigna el lenguaje con más líne
 
 </figure>
 
-Por trimestre se muestran Python, TypeScript y «Otros», que incluye Rust. La raya indica que no hay commits clasificables. Los porcentajes se calcularon antes de redondear los recuentos.
+Cada barra representa el 100 % de los commits clasificables de ese grupo y período. Solo en el desglose trimestral, «Otros» incluye todos los lenguajes salvo Python y TypeScript.
 
 Fuera de los experimentos se contaron en `main` los commits de Sebastián que aparecen en el historial local de `origin/main`, tanto en repositorios públicos como privados. Unos 1.250 commits quedaron fuera de ambos grupos. La fecha es la de autoría, no la de integración. Estar en `main` no confirma un despliegue.
 

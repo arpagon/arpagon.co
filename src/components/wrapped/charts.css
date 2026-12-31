@@ -13,6 +13,51 @@
   color: var(--soft);
   margin-bottom: 12px;
 }
+.ca-week-row, .ca-week-axis {
+  display: grid;
+  grid-template-columns: repeat(52, minmax(0, 1fr));
+  margin-top: 6px;
+}
+.ca-week-axis {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  text-align: center;
+  color: var(--soft);
+  font-size: clamp(10px, 2.8vw, 12px);
+  margin-bottom: 14px;
+}
+.ca .ca-week-row button {
+  height: 126px;
+  margin: 0;
+  background: repeating-linear-gradient(135deg, transparent 0 4px, var(--hair) 4px 6px);
+  border-right: 2px solid var(--bg, #0b0b0d);
+}
+.ca .ca-week-row button[aria-pressed='true'] {
+  z-index: 1;
+  outline: 2px solid var(--fg);
+  outline-offset: 1px;
+}
+.ca .ca-week-row button:focus-visible {
+  outline: 3px solid var(--gold);
+  z-index: 2;
+}
+.ca-navigate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  text-align: center;
+}
+.ca .ca-navigate button {
+  width: 42px;
+  min-height: 40px;
+  border-radius: 5px;
+  border: 1px solid #56565b;
+  font-size: 18px;
+}
+@media (max-width: 580px) {
+  .ca .ca-week-row button { height: 104px; border-right-width: 1px; }
+  .ca-navigate { font-size: 13px; }
+}
 .ca-votes {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

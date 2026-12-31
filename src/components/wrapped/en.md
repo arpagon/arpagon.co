@@ -62,6 +62,8 @@ Python was the primary language in **61.6%** of classified experiment commits an
 
 Each classified commit counts once, toward the language with the most lines added and deleted combined. Ties go to “Other.” About 2,350 of 4,100 experiment commits and 2,000 of 3,700 commits on `main` could be classified.
 
+The 52 weeks run from Thursday to Wednesday. Rust led on `main` for three consecutive weeks in November: **57.3%** on November 5–11, **63.8%** on November 12–18 and **75.8%** on November 19–25.
+
 <figure class="ca" data-view="languages">
 
 #### Year
@@ -111,7 +113,7 @@ Each classified commit counts once, toward the language with the most lines adde
 
 </figure>
 
-The quarterly bars show Python, TypeScript and “Other,” which includes Rust. A dash means no classified commits. Percentages use the counts before rounding.
+Each bar represents 100% of the classified commits for that group and period. In the quarterly breakdown only, “Other” includes all languages except Python and TypeScript.
 
 Outside experiments, the `main` group includes Sebastián’s commits in the locally recorded history of `origin/main` across public and private repositories. About 1,250 commits fell outside both groups. Dates refer to authorship, not integration. Being on `main` does not confirm deployment.
 

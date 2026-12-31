@@ -1,4 +1,5 @@
-// The tables are the data source, including the Markdown and no-script versions.
+// Weekly bars use rounded shares; the other charts use the static article tables.
+import gitWeeks from './git-weeks.json';
 (() => {
   const lang = document.documentElement.lang.split('-')[0];
   const [pick, commits, github, pi, leader, tableLabel, omit, noData] = {
@@ -156,6 +157,92 @@
     });
   }
 
+  function languageWeeks(annual, colors) {
+    const [week, previous, next, help] = {
+      en: ['Week', 'Previous week', 'Next week', 'Choose a week. Stripes mean no classified commits.'],
+      es: ['Semana', 'Semana anterior', 'Semana siguiente', 'Elige una semana. Las rayas indican que no hay commits clasificables.'],
+      pt: ['Semana', 'Semana anterior', 'Próxima semana', 'Escolha uma semana. As listras indicam que não há commits classificados.'],
+    }[lang];
+    const locale = document.documentElement.lang;
+    const month = new Intl.DateTimeFormat(locale, { month: 'short', timeZone: 'UTC' });
+    const date = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', timeZone: 'UTC' });
+    const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
+    const day = (n) => new Date(Date.UTC(2026, 0, 1 + n));
+    const range = (i) => week + ' ' + (i + 1) + ' · ' + date.formatRange(day(i * 7), day(i * 7 + 6));
+    const groups = [gitWeeks.experiments, gitWeeks.main];
+    const names = values(annual.rows[0]).slice(1);
+    const plot = element('div', 'ca-weeks');
+    const table = annual.cloneNode(true);
+    const controls = element('div', 'ca-navigate');
+    const label = element('strong', 'ca-period');
+    label.setAttribute('aria-live', 'polite');
+    const bars = [];
+    let active;
+    function choose(i) {
+      active = (i + 52) % 52;
+      label.textContent = range(active);
+      bars.forEach((button, j) => {
+        const selected = j % 52 === active;
+        button.setAttribute('aria-pressed', selected);
+        button.tabIndex = selected ? 0 : -1;
+      });
+      rows(table).forEach((row, k) => {
+        groups.forEach((data, g) => {
+          const value = data[active]?.[k];
+          row.cells[g + 1].textContent = value == null ? '—' : number.format(value) + (lang === 'es' ? ' %' : '%');
+        });
+      });
+    }
+    plot.append(element('div', 'ca-guide', help));
+    groups.forEach((data, g) => {
+      const panel = element('div', 'ca-week-row');
+      const axis = element('div', 'ca-week-axis');
+      data.forEach((shares, i) => {
+        const button = element('button', 'ca-stack');
+        button.type = 'button';
+        const text = names[g] + ' · ' + range(i) + (shares ? '' : ' · ' + noData);
+        button.setAttribute('aria-label', text);
+        if (shares) {
+          shares.forEach((value, k) => {
+            if (!value) return;
+            const segment = element('i', '');
+            segment.style.flexGrow = value;
+            segment.style.backgroundColor = colors[k];
+            button.append(segment);
+          });
+        }
+        button.onclick = () => choose(i);
+        button.onpointerenter = (e) => {
+          if (e.pointerType === 'mouse' && !panel.contains(document.activeElement)) choose(i);
+        };
+        button.onkeydown = (e) => {
+          const move = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: 51 }[e.key];
+          if (move === undefined) return;
+          e.preventDefault();
+          choose(move);
+          panel.children[active].focus({ preventScroll: true });
+        };
+        panel.append(button);
+        bars.push(button);
+      });
+      for (let i = 0; i < 12; i++) {
+        axis.append(element('span', '', month.format(new Date(Date.UTC(2026, i, 1))).replace('.', '')));
+      }
+      plot.append(element('strong', '', names[g]), panel, axis);
+    });
+    for (const [delta, title] of [[-1, previous], [1, next]]) {
+      const button = element('button', '', delta === -1 ? '←' : '→');
+      button.type = 'button';
+      button.setAttribute('aria-label', title);
+      button.onclick = () => choose(active + delta);
+      controls.append(button);
+      if (delta === -1) controls.append(label);
+    }
+    plot.append(controls, table);
+    choose(46); // Nov 19–25, the last of three consecutive weeks led by Rust on main.
+    return plot;
+  }
+
   function languages(box, tables) {
     const headings = [...box.querySelectorAll('h4')];
     const periods = headings.map((h) => h.textContent);
@@ -212,7 +299,19 @@
       es: 'Elige una barra · Por trimestre, Rust está en «Otros»',
       pt: 'Escolha uma barra · Por trimestre, Rust entra em “Outras”',
     }[lang];
-    box.prepend(element('div', 'ca-guide', hint), plot, selected);
+    const summary = element('div', '');
+    summary.append(element('div', 'ca-guide', hint), plot, selected, ...tables);
+    const weekly = languageWeeks(tables[0], colors);
+    box.replaceChildren(weekly, summary);
+    const tabs = {
+      en: ['52 weeks', 'Year and quarters'],
+      es: ['52 semanas', 'Año y trimestres'],
+      pt: ['52 semanas', 'Ano e trimestres'],
+    }[lang];
+    switches(box, tabs, (i) => {
+      weekly.hidden = i !== 0;
+      summary.hidden = i === 0;
+    });
     choose(0);
   }
 

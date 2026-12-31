@@ -62,6 +62,8 @@ Python foi a linguagem principal em **61,6%** dos commits classificados nos expe
 
 Cada commit classificado conta uma vez para a linguagem com a maior soma de linhas adicionadas e removidas. Empates entram em “Outras”. Foi possível classificar cerca de 2.350 dos 4.100 commits dos experimentos e 2.000 dos 3.700 da `main`.
 
+As 52 semanas vão de quinta a quarta-feira. Na `main`, Rust liderou por três semanas consecutivas em novembro: **57,3%** de 5 a 11, **63,8%** de 12 a 18 e **75,8%** de 19 a 25.
+
 <figure class="ca" data-view="languages">
 
 #### Ano
@@ -111,7 +113,7 @@ Cada commit classificado conta uma vez para a linguagem com a maior soma de linh
 
 </figure>
 
-As barras trimestrais mostram Python, TypeScript e a categoria “Outras”, que inclui Rust. O traço indica que não há commits classificados. Os percentuais foram calculados antes do arredondamento das contagens.
+Cada barra representa 100% dos commits classificados do grupo no período. Apenas no detalhamento trimestral, “Outras” inclui todas as linguagens exceto Python e TypeScript.
 
 Fora dos experimentos, o grupo `main` inclui os commits de Sebastián no histórico local de `origin/main`, tanto em repositórios públicos quanto privados. Cerca de 1.250 commits ficaram fora dos dois grupos. A data é a de autoria, não a de integração. Estar na `main` não confirma a implantação em produção.
 
