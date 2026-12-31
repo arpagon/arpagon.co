@@ -156,12 +156,73 @@
     });
   }
 
+  function languages(box, tables) {
+    const headings = [...box.querySelectorAll('h4')];
+    const periods = headings.map((h) => h.textContent);
+    const colors = ['#73f8bc', '#ff7956', '#bda4ff', '#78d9ff', '#ec83bc', '#ffcb53', '#dfff55', '#9398b0'];
+    const key = new Map(rows(tables[0]).map((row, i) => [values(row)[0], colors[i]]));
+    const columns = values(tables[0].rows[0]).slice(1);
+    const plot = element('div', 'ca-votes');
+    const buttons = [];
+    const selected = element('strong', 'ca-period');
+    selected.setAttribute('aria-live', 'polite');
+    const choose = (index) => {
+      selected.textContent = periods[index];
+      buttons.forEach((button, i) => button.setAttribute('aria-pressed', i % periods.length === index));
+      tables.forEach((t, i) => (t.hidden = i !== index));
+    };
+    for (const table of tables) {
+      for (const row of rows(table)) {
+        const label = row.cells[0];
+        label.style.setProperty('--swatch', key.get(label.textContent.trim()));
+      }
+    }
+    headings.forEach((h) => (h.hidden = true));
+    columns.forEach((label, column) => {
+      const panel = element('div', 'ca-cohort');
+      panel.append(element('strong', '', label));
+      tables.forEach((table, i) => {
+        const button = element('button', '');
+        button.type = 'button';
+        const bar = element('span', 'ca-stack');
+        const data = rows(table).map(values);
+        const labels = [];
+        for (const row of data) {
+          const value = row[column + 1];
+          if (value === '—') continue;
+          const block = element('i', '');
+          block.style.backgroundColor = key.get(row[0]);
+          block.style.flexGrow = pct(value);
+          bar.append(block);
+          labels.push(row[0] + ' ' + value);
+        }
+        if (!labels.length) bar.textContent = '—';
+        const description = [label, periods[i], ...labels].join(' · ');
+        button.title = description;
+        button.setAttribute('aria-label', labels.length ? description : description + ' · ' + noData);
+        button.append(bar, element('span', '', periods[i]));
+        button.onclick = () => choose(i);
+        buttons.push(button);
+        panel.append(button);
+      });
+      plot.append(panel);
+    });
+    const hint = {
+      en: 'Select a bar · Quarterly bars include Rust in Other',
+      es: 'Elige una barra · Por trimestre, Rust está en «Otros»',
+      pt: 'Escolha uma barra · Por trimestre, Rust entra em “Outras”',
+    }[lang];
+    box.prepend(element('div', 'ca-guide', hint), plot, selected);
+    choose(0);
+  }
+
   for (const box of document.querySelectorAll('figure.ca')) {
     const tables = [...box.querySelectorAll('table')];
     const mode = box.dataset.view;
     if (mode === 'year') year(box, tables[0]);
     if (mode === 'clients') clients(box, tables[0]);
-    if (['languages', 'tools', 'months', 'mix'].includes(mode)) {
+    if (mode === 'languages') languages(box, tables);
+    if (['tools', 'months', 'mix'].includes(mode)) {
       for (const table of tables) {
         for (const row of rows(table)) {
           const cell = row.lastElementChild;

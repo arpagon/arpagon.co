@@ -54,25 +54,66 @@ Entre 2024 y 2026, los commits locales pasaron de unos 1.000 a 9.050. En el mism
 
 La última columna usa el historial de la terminal. Entre siete herramientas de IA, `llm` apareció en más días en 2024, `claude` en 2025 y `pi` en 2026. El recuento incluye una sola aparición diaria por herramienta, aunque el comando se haya ejecutado varias veces.
 
-## Python y Go: cuatro puntos porcentuales de diferencia
+## Lenguajes por commit: experimentos y `main`
 
-Python representó el 30 % de las líneas modificadas y Go el 26 %. Los cambios en Python se repartieron en unos 285 días y los de Go en unos 35. Un mismo día puede figurar en ambos recuentos.
+Python fue el lenguaje principal en el **61,6 %** de los commits clasificables de experimentos y en el **45,8 %** de los de `main`. En `main`, Rust ocupó el segundo lugar, por delante de TypeScript (18,6 %).
 
-<img src="/media/wrapped/2026/es-code.webp" alt="Días con cambios: unos 285 en Python y 35 en Go." width="1080" height="464" loading="lazy" decoding="async" />
+<img src="/media/wrapped/2026/es-code.webp" alt="Rust fue el lenguaje principal en el 2,6 % de los commits clasificables de experimentos y en el 23,4 % de los de main." width="1080" height="464" loading="lazy" decoding="async" />
+
+Cada commit clasificable cuenta una vez. Se le asigna el lenguaje con más líneas añadidas y eliminadas en conjunto. Los empates van a «Otros». Se pudo asignar una categoría a unos 2.350 de los 4.100 commits de experimentos y a unos 2.000 de los 3.700 de `main`.
 
 <figure class="ca" data-view="languages">
 
-| Lenguaje | Líneas modificadas |
-| --- | --- |
-| Python | 30 % |
-| Go | 26 % |
-| Rust | 18 % |
-| TypeScript | 13 % |
-| JavaScript | 4 % |
+#### Año
+
+| Lenguaje | Experimentos | main |
+| --- | --- | --- |
+| Python | 61,6 % | 45,8 % |
+| Rust | 2,6 % | 23,4 % |
+| TypeScript | 7,1 % | 18,6 % |
+| Go | 0,6 % | 2,9 % |
+| Shell | 10,2 % | 3,8 % |
+| JavaScript | 7,7 % | 2,4 % |
+| HTML | 7,1 % | 2,1 % |
+| Otros | 3,2 % | 1,0 % |
+
+#### T1
+
+| Lenguaje | Experimentos | main |
+| --- | --- | --- |
+| Python | — | 48,8 % |
+| TypeScript | — | 44,6 % |
+| Otros | — | 6,6 % |
+
+#### T2
+
+| Lenguaje | Experimentos | main |
+| --- | --- | --- |
+| Python | 48,9 % | 77,6 % |
+| TypeScript | 13,2 % | 13,6 % |
+| Otros | 38,0 % | 8,8 % |
+
+#### T3
+
+| Lenguaje | Experimentos | main |
+| --- | --- | --- |
+| Python | 74,1 % | 61,6 % |
+| TypeScript | 8,1 % | 8,2 % |
+| Otros | 17,8 % | 30,2 % |
+
+#### T4
+
+| Lenguaje | Experimentos | main |
+| --- | --- | --- |
+| Python | 55,2 % | 11,7 % |
+| TypeScript | 2,9 % | 14,6 % |
+| Otros | 41,9 % | 73,8 % |
 
 </figure>
 
-Los porcentajes se calculan sobre las líneas añadidas y eliminadas en todos los lenguajes clasificados, incluidos los que no aparecen entre los cinco primeros.
+Por trimestre se muestran Python, TypeScript y «Otros», que incluye Rust. La raya indica que no hay commits clasificables. Los porcentajes se calcularon antes de redondear los recuentos.
+
+Fuera de los experimentos se contaron en `main` los commits de Sebastián que aparecen en el historial local de `origin/main`, tanto en repositorios públicos como privados. Unos 1.250 commits quedaron fuera de ambos grupos. La fecha es la de autoría, no la de integración. Estar en `main` no confirma un despliegue.
 
 ## Siete clientes con registros de tokens
 

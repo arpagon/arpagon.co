@@ -8,6 +8,58 @@
 .ca:is([data-view='languages'], [data-view='years']) {
   --tint: #71e8b6;
 }
+.ca-guide {
+  font-size: 13px;
+  color: var(--soft);
+  margin-bottom: 12px;
+}
+.ca-votes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-bottom: 18px;
+}
+.ca-cohort {
+  display: grid;
+  grid-template-columns: 1.35fr repeat(4, 1fr);
+  gap: 6px;
+}
+.ca-cohort strong {
+  grid-column: 1 / -1;
+}
+.ca .ca-cohort button {
+  padding: 4px;
+  color: var(--soft);
+  border-radius: 4px;
+  font-size: 13px;
+}
+.ca .ca-cohort button:is(:hover, :focus-visible, [aria-pressed='true']) {
+  color: var(--fg);
+  outline: 2px solid var(--tint);
+}
+.ca-stack {
+  display: flex;
+  height: 132px;
+  flex-direction: column-reverse;
+  justify-content: center;
+  background: repeating-linear-gradient(135deg, transparent 0 5px, var(--hair) 5px 7px);
+  margin-bottom: 4px;
+}
+.ca-period {
+  color: var(--tint);
+}
+.ca[data-view='languages'] td:first-child::before {
+  display: inline-block;
+  content: '';
+  background: var(--swatch);
+  width: 10px;
+  height: 10px;
+  margin-right: 7px;
+}
+@media (max-width: 580px) {
+  .ca-votes { grid-template-columns: 1fr; gap: 12px; }
+  .ca-stack { height: 92px; }
+}
 .prose .ca table {
   display: table;
   width: 100%;

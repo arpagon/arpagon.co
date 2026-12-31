@@ -19,10 +19,20 @@ export function checkWrapped(dist) {
     const figures = [...html.matchAll(/<figure class="ca" data-view="(\w+)">([\s\S]*?)<\/figure>/g)];
     assert.deepEqual(figures.map((m) => m[1]), views);
     const tables = figures.flatMap((m) => [...m[2].matchAll(/<tbody>([\s\S]*?)<\/tbody>/g)].map((t) => t[1]));
-    assert.deepEqual(tables.map((body) => body.match(/<tr>/g)?.length), [12, 3, 5, 7, 10, 5, 2, 1, 3, 7, 3, 5]);
+    assert.deepEqual(tables.map((body) => body.match(/<tr>/g)?.length), [12, 3, 8, 3, 3, 3, 3, 7, 10, 5, 2, 1, 3, 7, 3, 5]);
     // Locale differences: group thousands with a comma or period; percentages use decimal commas or dots.
     const values = tables.map((body) => [...body.matchAll(/<td>([\d,.]+)\s*(%?)<\/td>/g)].map(([, n, percent]) =>
       percent ? Number(n.replace(',', '.')) : Number(n.replace(/[,.]/g, ''))));
+    assert.deepEqual(values[2], [61.6, 45.8, 2.6, 23.4, 7.1, 18.6, 0.6, 2.9, 10.2, 3.8, 7.7, 2.4, 7.1, 2.1, 3.2, 1]);
+    assert.equal(tables[3].match(/<td>—<\/td>/g)?.length, 3);
+    assert.ok(html.includes('origin/main'));
+    for (const row of values.slice(2, 7)) {
+      const columns = row.length === 3 ? 1 : 2;
+      for (let i = 0; i < columns; i++) {
+        const sum = row.filter((_, j) => j % columns === i).reduce((a, b) => a + b, 0);
+        assert.ok(Math.abs(100 - sum) < 0.2);
+      }
+    }
     baseline ??= values;
     assert.deepEqual(values, baseline, `${locale} Wrapped table values`);
     for (const suffix of ['.png', '-code.webp', '-agents.webp']) {

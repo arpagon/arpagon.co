@@ -54,25 +54,66 @@ From 2024 to 2026, local commits rose from about 1,000 to 9,050. GitHub contribu
 
 The last column comes from the terminal history. Of the seven AI tools tracked, `llm` appeared on the most days in 2024, `claude` in 2025 and `pi` in 2026. Running the same command several times in a day counts as one day for that tool.
 
-## Four percentage points separated Python and Go
+## Languages by commit: experiments and `main`
 
-Python accounted for 30% of changed lines and Go for 26%. Python files changed on about 285 days and Go files on about 35. A day can count toward both totals.
+Python was the primary language in **61.6%** of classified experiment commits and **45.8%** of classified commits on `main`. Rust ranked second on `main`, ahead of TypeScript (18.6%).
 
-<img src="/media/wrapped/2026/en-code.webp" alt="Days with changes: about 285 for Python and 35 for Go." width="1080" height="464" loading="lazy" decoding="async" />
+<img src="/media/wrapped/2026/en-code.webp" alt="Rust was the primary language in 2.6% of classified experiment commits and 23.4% of classified commits on main." width="1080" height="464" loading="lazy" decoding="async" />
+
+Each classified commit counts once, toward the language with the most lines added and deleted combined. Ties go to “Other.” About 2,350 of 4,100 experiment commits and 2,000 of 3,700 commits on `main` could be classified.
 
 <figure class="ca" data-view="languages">
 
-| Language | Changed lines |
-| --- | --- |
-| Python | 30% |
-| Go | 26% |
-| Rust | 18% |
-| TypeScript | 13% |
-| JavaScript | 4% |
+#### Year
+
+| Language | Experiments | main |
+| --- | --- | --- |
+| Python | 61.6% | 45.8% |
+| Rust | 2.6% | 23.4% |
+| TypeScript | 7.1% | 18.6% |
+| Go | 0.6% | 2.9% |
+| Shell | 10.2% | 3.8% |
+| JavaScript | 7.7% | 2.4% |
+| HTML | 7.1% | 2.1% |
+| Other | 3.2% | 1.0% |
+
+#### Q1
+
+| Language | Experiments | main |
+| --- | --- | --- |
+| Python | — | 48.8% |
+| TypeScript | — | 44.6% |
+| Other | — | 6.6% |
+
+#### Q2
+
+| Language | Experiments | main |
+| --- | --- | --- |
+| Python | 48.9% | 77.6% |
+| TypeScript | 13.2% | 13.6% |
+| Other | 38.0% | 8.8% |
+
+#### Q3
+
+| Language | Experiments | main |
+| --- | --- | --- |
+| Python | 74.1% | 61.6% |
+| TypeScript | 8.1% | 8.2% |
+| Other | 17.8% | 30.2% |
+
+#### Q4
+
+| Language | Experiments | main |
+| --- | --- | --- |
+| Python | 55.2% | 11.7% |
+| TypeScript | 2.9% | 14.6% |
+| Other | 41.9% | 73.8% |
 
 </figure>
 
-The percentages use lines added and deleted across all classified languages, including those outside the top five.
+The quarterly bars show Python, TypeScript and “Other,” which includes Rust. A dash means no classified commits. Percentages use the counts before rounding.
+
+Outside experiments, the `main` group includes Sebastián’s commits in the locally recorded history of `origin/main` across public and private repositories. About 1,250 commits fell outside both groups. Dates refer to authorship, not integration. Being on `main` does not confirm deployment.
 
 ## Seven clients recorded token usage
 
